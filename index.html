@@ -1,0 +1,466 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AEA Gallery | Digital Escapism</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "on-surface": "#e1e3e4",
+              "tertiary-container": "#330011",
+              "primary-fixed-dim": "#c5c3e5",
+              "primary-fixed": "#e2dfff",
+              "surface-container-low": "#191c1d",
+              "on-secondary-fixed-variant": "#6b00b0",
+              "on-error": "#690005",
+              "error-container": "#93000a",
+              "primary-container": "#12122b",
+              "primary": "#c5c3e5",
+              "surface-container-highest": "#323536",
+              "surface-dim": "#111415",
+              "secondary": "#dfb7ff",
+              "inverse-surface": "#e1e3e4",
+              "secondary-fixed-dim": "#dfb7ff",
+              "on-secondary-container": "#f7e6ff",
+              "error": "#ffb4ab",
+              "inverse-on-surface": "#2e3132",
+              "surface-bright": "#373a3b",
+              "surface-variant": "#323536",
+              "on-secondary-fixed": "#2d004f",
+              "on-primary-fixed-variant": "#444460",
+              "surface-container-lowest": "#0c0f10",
+              "on-tertiary-fixed": "#3f0016",
+              "background": "#111415",
+              "surface-container": "#1d2021",
+              "on-secondary": "#4b007e",
+              "on-tertiary-fixed-variant": "#81233f",
+              "tertiary-fixed-dim": "#ffb1c0",
+              "on-error-container": "#ffdad6",
+              "on-tertiary": "#630829",
+              "on-primary": "#2e2e48",
+              "secondary-container": "#9d05ff",
+              "tertiary": "#ffb1c0",
+              "on-primary-fixed": "#191932",
+              "on-surface-variant": "#c8c5ce",
+              "secondary-fixed": "#f1daff",
+              "on-background": "#e1e3e4",
+              "surface-tint": "#c5c3e5",
+              "outline-variant": "#47464d",
+              "on-tertiary-container": "#c95b76",
+              "inverse-primary": "#5c5c79",
+              "tertiary-fixed": "#ffd9df",
+              "surface-container-high": "#282a2b",
+              "on-primary-container": "#7d7c9b",
+              "outline": "#928f98",
+              "surface": "#111415"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "gutter": "24px",
+              "unit": "4px",
+              "margin-mobile": "16px",
+              "margin-desktop": "48px",
+              "grid-gap": "20px"
+            },
+            "fontFamily": {
+              "headline-lg-mobile": ["Space Grotesk"],
+              "label-sm": ["Space Mono"],
+              "headline-lg": ["Space Grotesk"],
+              "display-lg": ["Space Grotesk"],
+              "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+              "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+              "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+              "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+              "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+              "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #111415;
+            color: #e1e3e4;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .glass-panel-active {
+            background: rgba(157, 5, 255, 0.2);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(223, 183, 255, 0.4);
+            box-shadow: 0 0 20px rgba(157, 5, 255, 0.2);
+        }
+        .neon-glow-purple {
+            box-shadow: 0 0 15px rgba(157, 5, 255, 0.4);
+        }
+        .masonry {
+            column-count: 1;
+            column-gap: 20px;
+        }
+        @media (min-width: 768px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        @media (min-width: 1536px) { .masonry { column-count: 4; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #47464d;
+            border-radius: 10px;
+        }
+
+        /* Collapsible Sidebar Styles */
+        #sidebar {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+            transform: translateX(-100%);
+            z-index: 60;
+        }
+        #sidebar.sidebar-expanded {
+            transform: translateX(0);
+        }
+        #sidebar-overlay {
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 55;
+        }
+        #sidebar-overlay.active {
+            pointer-events: auto;
+            opacity: 1;
+        }
+        main, footer {
+            transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-enter { animation: modalIn 0.3s ease-out forwards; }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-secondary/30 custom-scrollbar overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface/40 backdrop-blur-xl border-b border-white/15">
+<div class="flex items-center gap-4">
+<!-- Menu Toggle Button -->
+<button class="material-symbols-outlined text-primary hover:bg-white/10 p-2 rounded-lg transition-all active:scale-95" id="sidebar-toggle">menu</button>
+<a class="text-headline-lg font-headline-lg font-bold text-primary tracking-tighter italic" href="{{DATA:SCREEN:SCREEN_8}}">AEA</a>
+<nav class="hidden md:flex gap-6 items-center ml-4">
+<a class="text-primary border-b-2 border-primary pb-1 text-label-sm font-label-sm" href="{{DATA:SCREEN:SCREEN_8}}">Discover</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Trending</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Artists</a>
+<a class="text-on-surface-variant font-body-md hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Collections</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-black/20 backdrop-blur-md border border-white/10 rounded-full px-6 py-2 text-on-surface focus:outline-none focus:border-secondary transition-all w-64" placeholder="Search gallery..." type="text">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary active:scale-95 transition-all">account_circle</button>
+</div>
+</header>
+<!-- Overlay for sidebar -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm active" id="sidebar-overlay"></div>
+<!-- Collapsible SideNavBar -->
+<aside class="flex flex-col fixed left-0 top-0 h-screen bg-surface-container/95 backdrop-blur-2xl border-r border-white/10 w-64 pt-20 sidebar-expanded" id="sidebar">
+<div class="px-6 mb-8 flex justify-between items-start">
+<div>
+<p class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">AEA Gallery</p>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-70">Celestial Canvas</p>
+</div>
+<button class="lg:hidden material-symbols-outlined text-on-surface-variant hover:text-primary" id="sidebar-close">close</button>
+</div>
+<nav class="flex flex-col flex-grow">
+<a class="flex items-center gap-4 py-3 px-6 hover:bg-white/5 transition-all active:translate-x-1 bg-secondary-container/40 text-on-secondary-container border-r-4 border-secondary rounded-r-xl" href="{{DATA:SCREEN:SCREEN_8}}">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-body-md text-body-md">Discover</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant py-3 px-6 hover:bg-white/5 transition-all active:translate-x-1 cursor-pointer" onclick="document.getElementById('upload-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'">
+<span class="material-symbols-outlined">upload</span>
+<span class="font-body-md text-body-md">Upload</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant py-3 px-6 hover:bg-white/5 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-body-md text-body-md">MEME</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant py-3 px-6 hover:bg-white/5 transition-all active:translate-x-1" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-body-md text-body-md">Artists</span>
+</a>
+
+</nav>
+<div class="p-6">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-xl font-headline-lg-mobile text-body-md neon-glow-purple active:scale-95 transition-all">
+            Add to Library
+        </button>
+</div>
+<footer class="mt-auto border-t border-white/5 pb-4">
+<a class="flex items-center gap-4 text-on-surface-variant py-3 px-6 hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant py-3 px-6 hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</footer>
+</aside>
+<main class="pt-24 pb-margin-desktop px-4 md:px-margin-desktop" id="main-content" style="margin-left: 256px;">
+<!-- Hero Section -->
+<section class="mb-12">
+<div class="relative h-[60vh] rounded-xl overflow-hidden group shadow-2xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, high-detail anime landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm0lBB1HftwSuXGrPOSC9mEZo7Pd50eljLgbPzLvzXyjVgTORkhwgCiL85nrMa44pNpMsL745wvcfFXLklkvK6FfrPssrtoagmEQ3DB9_Beysyn5_YdA-Xrh_Hc1OU_IiJAH9fve5u2N3mozfQFDsJUsM1xGxBxVJmMR5SCngX-8NjB__3QwhtiL8OiB1ZMS6lV_LbxQo9Fdq77yew6Iqsjww4Cu4kCJWiy23Tl2itxyTDbnbD5efkqnMTk-HWkcuTWn2Wr6vcPel_7A">
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12 max-w-2xl">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-full mb-4">FEATURED COLLECTION</span>
+<h1 class="text-display-lg font-display-lg text-on-surface mb-4">BIG MEM Team</h1>
+<p class="text-on-surface-variant text-body-md mb-8">Let's share pictures!&nbsp;</p>
+<div class="flex gap-4">
+<button class="glass-panel px-8 py-3 rounded-full font-bold text-on-surface hover:bg-white/10 transition-all border border-white/20" onclick="document.getElementById('upload-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'">ADD</button>
+</div>
+</div>
+</div>
+</section>
+<!-- View Controls -->
+<section class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-primary mb-2">รูปภาพหรือภาพวาด</h2>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-high rounded text-label-sm font-label-sm border border-outline-variant">CYBERPUNK</span>
+<span class="px-3 py-1 bg-surface-container-high rounded text-label-sm font-label-sm border border-outline-variant">FANTASY</span>
+<span class="px-3 py-1 bg-surface-container-high rounded text-label-sm font-label-sm border border-outline-variant">MECHA</span>
+</div>
+</div>
+<div class="glass-panel p-1 rounded-full flex gap-1">
+<button class="flex items-center gap-2 px-6 py-2 rounded-full transition-all text-on-surface glass-panel-active" id="btn-grid" onclick="switchView('grid')">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-label-sm font-label-sm">GRID</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2 rounded-full transition-all text-on-surface-variant" id="btn-carousel" onclick="switchView('carousel')">
+<span class="material-symbols-outlined">view_carousel</span>
+<span class="text-label-sm font-label-sm">LIST</span>
+</button>
+</div>
+</section>
+<!-- Content Area: Masonry Grid -->
+<section class="transition-all duration-500 opacity-100" id="grid-view">
+<div class="masonry">
+<a class="masonry-item group relative rounded-xl overflow-hidden cursor-pointer block" href="{{DATA:SCREEN:SCREEN_5}}">
+<img class="w-full h-auto transition-transform duration-500 group-hover:scale-110" data-alt="Robotic samurai in flooded street" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzu0o9WZhYPVEMqs5P4BbMP4UeggzsushJJUMXD5USBWrWxIfjnScK8QaSw_cPuxDIsMeXO3WgbeM3tysaKBOkJYJwvJGwspNLFUZhQ7pko5Jj8aQ2bIKINwB3Cz9y0saw9PnjQl01rUOiXmyzrjAd_x5IJydGcPxQlOuC-bNHcII7cAm96zFCvbEfS0Zh8595a1dAEC2AfHGIdot6-yvE6QB_4Cen1cYrhLTb_cg6Q_i6dWgahj6Ofa6nYoeoBh0xZulz6dMZfFqWfA">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile text-white mb-1">Celestial Voyager</h3>
+<p class="text-label-sm font-label-sm text-secondary mb-1">By Aetheria</p>
+<span class="bg-white/10 backdrop-blur-md border border-white/30 text-white text-label-sm font-label-sm px-4 py-2 rounded-lg hover:bg-white/20 self-start transition-all">DETAILS</span>
+</div>
+</a>
+<a class="masonry-item group relative rounded-xl overflow-hidden cursor-pointer block" href="{{DATA:SCREEN:SCREEN_5}}">
+<img class="w-full h-auto transition-transform duration-500 group-hover:scale-110" data-alt="Neon Samurai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm0lBB1HftwSuXGrPOSC9mEZo7Pd50eljLgbPzLvzXyjVgTORkhwgCiL85nrMa44pNpMsL745wvcfFXLklkvK6FfrPssrtoagmEQ3DB9_Beysyn5_YdA-Xrh_Hc1OU_IiJAH9fve5u2N3mozfQFDsJUsM1xGxBxVJmMR5SCngX-8NjB__3QwhtiL8OiB1ZMS6lV_LbxQo9Fdq77yew6Iqsjww4Cu4kCJWiy23Tl2itxyTDbnbD5efkqnMTk-HWkcuTWn2Wr6vcPel_7A">
+</a>
+<a class="masonry-item group relative rounded-xl overflow-hidden cursor-pointer block" href="{{DATA:SCREEN:SCREEN_5}}">
+<img class="w-full h-auto transition-transform duration-500 group-hover:scale-110" data-alt="Architectural anime art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrQu_u17muEfsfJtI4O6fCeVY1NKp0pLdzBc3kDUhQoQZRzkF6a5jd9S6PmHH46nVEGu3LsOPa8ELiggVdEvOAo7wZIu6k2qAILgTlwaPO8pgomg-8Em6af21Pom7uSVnp7vD3Xli_gvRbS3dKWBYbU944tpM8BPvDNduO-AONBK_6NP8GT0kKxUFA6iHq8NhqeTpJWAtXuLCyEN2NVhYghPzA1ifFaT7ZI2YBBH8_V2ANhVDX8LSH9fRvaBBr81Fma6sDi_EQDHSpFg">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile text-white mb-1">GAYboy</h3>
+<p class="text-label-sm font-label-sm text-secondary mb-1">By UNKNOWN</p>
+<span class="bg-white/10 backdrop-blur-md border border-white/30 text-white text-label-sm font-label-sm px-4 py-2 rounded-lg hover:bg-white/20 self-start transition-all">DETAILS</span>
+</div>
+</a>
+<a class="masonry-item group relative rounded-xl overflow-hidden cursor-pointer block" href="{{DATA:SCREEN:SCREEN_5}}">
+<img class="w-full h-auto transition-transform duration-500 group-hover:scale-110" data-alt="Abstract digital waves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARKgvKBYEoWmOM0bSoRiVLJb0S70Kwg-uMNPhHhwVMfYg5Sg2ru5xtP6O1wnZwCKtvVrtS8ps7LjRtL7zVswmjqNZkPgOaPB1CUTRIV05PVoSPPfsuKKeRVyiX141xNNa_xgQkVc_PYhc9HyPdqyIs2g0dkarAihEB-NVVZqnrCjLmWkxOfa26eKt0rwEmAwEayJgwmsitJmca8P4TWxy8jSQohKrJqe53ly3-ULZDnNui9eTQMPeWoQkFIQSsc_J77cHOJMAjOww06w">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile text-white mb-1">SiGmem</h3>
+<p class="text-label-sm font-label-sm text-secondary mb-4">UNKNOW</p>
+<span class="bg-white/10 backdrop-blur-md border border-white/30 text-white text-label-sm font-label-sm px-4 py-2 rounded-lg hover:bg-white/20 self-start transition-all">DETAILS</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Content Area: Carousel/List View -->
+<section class="transition-all duration-500 opacity-0 hidden" id="carousel-view">
+<div class="flex flex-col gap-12">
+<div class="group relative h-[500px] w-full rounded-2xl overflow-hidden flex items-end bg-surface-container">
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+<div class="relative z-10 p-12">
+<h2 class="text-display-lg text-white mb-4">Browse Collection</h2>
+<p class="text-body-md text-on-surface-variant max-w-md">Explore our curated selection of digital masterpieces in high-definition list view.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-margin-desktop px-gutter flex flex-col items-center gap-grid-gap bg-surface-container-lowest border-t border-outline-variant" id="main-footer" style="margin-left: 256px;">
+<span class="text-headline-lg font-headline-lg text-primary">AEA Gallery</span>
+<div class="flex flex-wrap justify-center gap-8 mb-4">
+<a class="text-on-surface-variant hover:text-on-surface hover:underline decoration-secondary transition-all text-label-sm font-label-sm" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:underline decoration-secondary transition-all text-label-sm font-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:underline decoration-secondary transition-all text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:underline decoration-secondary transition-all text-label-sm font-label-sm" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:underline decoration-secondary transition-all text-label-sm font-label-sm" href="#">API Documentation</a>
+</div>
+<p class="text-on-surface-variant text-body-md opacity-80">© 2024 AEA Gallery. Digital Escapism for the Modern Fan.</p>
+</footer>
+<!-- Upload Modal -->
+<div class="fixed inset-0 z-[110] bg-black/70 backdrop-blur-md flex items-center justify-center p-gutter hidden" id="upload-modal">
+<div class="glass-panel-active w-full max-w-xl rounded-2xl overflow-hidden modal-enter p-8 bg-surface-dim">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-headline-lg font-headline-lg text-on-surface"><u>ADD</u></h2>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" onclick="document.getElementById('upload-modal').classList.add('hidden'); document.body.style.overflow = 'auto'">close</button>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2">ชื่อภาพ / หัวข้อโพสต์</label>
+<input class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary" placeholder="ระบุหัวข้อ..." type="text">
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2">เลือกหมวดหมู่ (Category)</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="cursor-pointer">
+<input checked="" class="hidden peer" name="category" type="radio" value="hand-drawn">
+<div class="p-4 glass-panel rounded-xl border border-white/10 peer-checked:border-primary peer-checked:bg-primary/10 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-2">palette</span>
+<p class="font-bold">วาดเอง</p>
+<p class="text-[10px] text-on-surface-variant mt-1">เผยแพร่ใน: Artists</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="hidden peer" name="category" type="radio" value="meme">
+<div class="p-4 glass-panel rounded-xl border border-white/10 peer-checked:border-secondary peer-checked:bg-secondary/10 transition-all text-center">
+<span class="material-symbols-outlined text-secondary mb-2">mood</span>
+<p class="font-bold">รูปภาพมีม</p>
+<p class="text-[10px] text-on-surface-variant mt-1">เผยแพร่ใน: Pictures/Memes</p>
+</div>
+</label>
+</div>
+</div>
+<div class="border-2 border-dashed border-white/10 rounded-2xl p-12 text-center hover:border-primary/50 transition-colors cursor-pointer" onclick="document.getElementById('file-input-field').click()">
+<input accept="image/*" class="hidden" id="file-input-field" type="file">
+<div class="flex flex-col items-center" id="upload-area-content">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">cloud_upload</span>
+<p class="text-on-surface font-bold">ลากและวางรูปภาพที่นี่</p>
+<p class="text-on-surface-variant text-label-sm">รองรับไฟล์ JPG, PNG หรือ GIF</p>
+</div>
+</div>
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary py-4 rounded-xl font-bold transition-all shadow-lg" id="publish-button" onclick="const btn = this; btn.innerText = 'กำลังประมวลผล...'; btn.disabled = true; setTimeout(() =&gt; { alert('โพสต์ภาพสำเร็จ!'); btn.innerText = 'เผยแพร่ทันที'; btn.disabled = false; document.getElementById('upload-modal').classList.add('hidden'); document.body.style.overflow = 'auto'; }, 1000);">
+                เผยแพร่ทันที
+            </button>
+</div>
+</div>
+</div>
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const closeBtn = document.getElementById('sidebar-close');
+    const overlay = document.getElementById('sidebar-overlay');
+    const mainContent = document.getElementById('main-content');
+    const mainFooter = document.getElementById('main-footer');
+
+    function toggleSidebar() {
+        const isExpanded = sidebar.classList.toggle('sidebar-expanded');
+        overlay.classList.toggle('active');
+        
+        if (window.innerWidth >= 1024) {
+            if (isExpanded) {
+                mainContent.style.marginLeft = '256px';
+                mainFooter.style.marginLeft = '256px';
+            } else {
+                mainContent.style.marginLeft = '0';
+                mainFooter.style.marginLeft = '0';
+            }
+        }
+    }
+
+    toggleBtn.addEventListener('click', toggleSidebar);
+    closeBtn.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', toggleSidebar);
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth < 1024) {
+            sidebar.classList.remove('sidebar-expanded');
+            overlay.classList.remove('active');
+            mainContent.style.marginLeft = '0';
+            mainFooter.style.marginLeft = '0';
+        }
+    });
+
+    function switchView(type) {
+        const grid = document.getElementById('grid-view');
+        const carousel = document.getElementById('carousel-view');
+        const btnGrid = document.getElementById('btn-grid');
+        const btnCarousel = document.getElementById('btn-carousel');
+
+        if (type === 'grid') {
+            grid.classList.remove('hidden');
+            setTimeout(() => grid.classList.replace('opacity-0', 'opacity-100'), 10);
+            carousel.classList.add('opacity-0');
+            setTimeout(() => carousel.classList.add('hidden'), 500);
+            
+            btnGrid.classList.add('glass-panel-active');
+            btnGrid.classList.replace('text-on-surface-variant', 'text-on-surface');
+            btnCarousel.classList.remove('glass-panel-active');
+            btnCarousel.classList.add('text-on-surface-variant');
+        } else {
+            carousel.classList.remove('hidden');
+            setTimeout(() => carousel.classList.replace('opacity-0', 'opacity-100'), 10);
+            grid.classList.add('opacity-0');
+            setTimeout(() => grid.classList.add('hidden'), 500);
+            
+            btnCarousel.classList.add('glass-panel-active');
+            btnCarousel.classList.replace('text-on-surface-variant', 'text-on-surface');
+            btnGrid.classList.remove('glass-panel-active');
+            btnGrid.classList.add('text-on-surface-variant');
+        }
+    }
+
+    document.getElementById('file-input-field').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const url = URL.createObjectURL(file);
+            const container = document.getElementById('upload-area-content');
+            container.innerHTML = `
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden group">
+                    <img src="${url}" class="w-full h-full object-cover" alt="Preview">
+                </div>
+            `;
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.getElementById('upload-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            if (sidebar.classList.contains('sidebar-expanded')) toggleSidebar();
+        }
+    });
+</script>
+
+
+</body></html>
